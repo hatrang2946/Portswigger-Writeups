@@ -1,4 +1,4 @@
-<img width="1808" height="352" alt="image" src="https://github.com/user-attachments/assets/4b9ba3ca-42dc-4db3-a950-a582538dafa5" /># Write-up: Username enumeration via subtly different responses  
+# Write-up: Username enumeration via subtly different responses  
 ![Homepage](img/01-homepage.png)  
 Lab-link: https://portswigger.net/web-security/authentication/password-based/lab-username-enumeration-via-subtly-different-responses  
 Difficulty: Practitioner  
