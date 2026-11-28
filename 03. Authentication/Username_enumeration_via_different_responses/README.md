@@ -32,7 +32,7 @@ I chose **Sniper attack** because there was only 1 payload position
 For the payload configuration:  
 Payload type: `Simple list`  
 I copy and paste the list of **candidate usernames**  
-![Payload for username](img/04-payload-username.png)
+![Payload for username](img/04-payload-username.png)  
 After sending attack, the length of the response with `username=ao` was 3354, while the others were 3352  
 This difference indicated that the application responded differently when valid username was submitted  
 Therefore, valid username was `ao`  
