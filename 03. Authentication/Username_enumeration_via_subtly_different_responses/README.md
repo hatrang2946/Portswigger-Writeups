@@ -1,4 +1,4 @@
-# Write-up: Username enumeration via subtly different responses  
+<img width="1808" height="352" alt="image" src="https://github.com/user-attachments/assets/4b9ba3ca-42dc-4db3-a950-a582538dafa5" /># Write-up: Username enumeration via subtly different responses  
 ![Homepage](img/01-homepage.png)  
 Lab-link: https://portswigger.net/web-security/authentication/password-based/lab-username-enumeration-via-subtly-different-responses  
 Difficulty: Practitioner  
@@ -33,7 +33,10 @@ For the payload configuration:
 Payload type: `Simple list`  
 I copy and paste the list of **candidate usernames**  
 ![Payload for username](img/04-payload-username.png)
-After sending attack, the length of the response with `username=ao` was 3354, while the others were 3352  
+After sending attack, I chose **View Filter** in Intruder attack   
+I entered `Invalid username and password.` in the field of View Filter and ticked `Negative search`. Negative search means that the content of the response is different with the filter.   
+![View Filter](img/05-view-filter.png)  
+
 This difference indicated that the application responded differently when valid username was submitted  
 Therefore, valid username was `ao`  
 ![Valid username](img/05-username.png)  
