@@ -32,7 +32,7 @@ I chose **Sniper attack** because there was only 1 payload position
 For the payload configuration:  
 Payload type: `Simple list`  
 I copy and paste the list of **candidate usernames**  
-![Payload for username](img/04-payload-username.png)
+![Payload for username](img/04-payload-username.png)  
 After sending attack, I chose **View Filter** in Intruder attack   
 I entered `Invalid username and password.` in the field of View Filter and ticked `Negative search`. Negative search means that the content of the response is different with the filter.   
 ![View Filter](img/05-view-filter.png)  
