@@ -20,7 +20,7 @@ Use **Comments** field to remove the portion of the original query
 
 ## Steps
 ### 1. Establish a baseline
-First, I chose `Pets` category   
+First, I chose `Gifts` category   
 In Burp Suite, I intercepted this HTTP request and sent it to Burp Repeater  
 ![Request](03-request.png)  
 In Burp Collaborator, I chose `Copy to clipboard` to copy the external system. The external system was `929l5u3dyiq5j4dfqf3xs90x5obfz6nv.oastify.com`
