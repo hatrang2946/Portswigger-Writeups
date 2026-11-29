@@ -1,4 +1,4 @@
-# Write-up: Blind SQL injection with conditional out-of-band interaction   
+# Write-up: Blind SQL injection with out-of-band interaction   
 ![Homepage](img/01-homepage.png)  
 Lab-link: https://portswigger.net/web-security/sql-injection/blind/lab-out-of-band  
 Difficulty: Practitioner   
