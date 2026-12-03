@@ -52,26 +52,24 @@ Payload 2-test:
 Payload type: `Simple list`   
 I copy and paste the list of **candidate usernames**  
 ![Payload for username](img/07-payload-username.png)  
-I sent the attack  
-In the intruder attack, I clicked **Columns** and ticked **Response received** and **Response completed**  
-All the responses had same Response received and Response completed except for response with `username=appserver`  
-Therefore, valid username was `appserver`  
+After sending the attack, the result showed that the response with `username=oracle` got longer response received than others.   
+Therefore, valid username was `oracle`  
 ![Valid username](img/07-username.png)  
 **Why was Response received different from Response completed**  
 
 ### 4. Find correct password in the list   
-I clicked `clear §` on `username=§test§` and replaced `test` with `appserver`  
+I clicked `clear §` on `username=§test§` and replaced `test` with `oracle`  
 Similar as finding username, I added § for `password=§123§`, used **Pitchfork attack**, cleared the old list and pasted the list of **candidate passwords** for payload 2   
 ![Payload for username](img/08-payload-password.png)  
-After sending attack, the response with `password=` got status **302**, while the others got status **200**  
+After sending attack, the response with `password=moon` got status **302**, while the others got status **200**  
 This indicated that the application responded differently when the correct password was submitted  
 ![Correct password](img/09-password.png)
-Therefore, correct password was ``  
+Therefore, correct password was `moon`  
 
 ### 4. Log in  
 I returned the lab page and used username and password which were found to log in  
-`Username: appserver`  
-`Password: `  
+`Username: oracle`  
+`Password: moon`  
 And the lab was solved  
 ![Lab solved](img/08-lab-solved.png)
 
