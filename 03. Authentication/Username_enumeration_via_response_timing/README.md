@@ -41,6 +41,7 @@ After sending the modified request, the warning no longer existed in the respons
 I sent the request to Burp Intruder   
 I selected the value of **X-Forward-For** header `X-Forwarded-For: §1§` and the value of username `username=§test§` as the payload positions and clicked **Add §**  
 I used the first payload position to change the **X-Forwarded-For** value for each request, while the second payload position was used to test different usernames. This allowed me to avoid triggering the rate limit during the enumeration process.  
+At this time, you should add more index for the value of the password. If the password is longer, the response time with valid username will be noticeably different. Because when the username was valid, it took time to hash the password even if the password was wrong.  
 I chose **Pitchfork attack** because there were 2 payload positions and I need to pair 2 payloads  
 For the payload configuration:  
 Payload 1-1:  
