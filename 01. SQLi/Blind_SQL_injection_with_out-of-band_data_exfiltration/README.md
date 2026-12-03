@@ -8,7 +8,7 @@ Status: Solved
 ![Lab description](img/02-lab-description.png) 
 
 ## Objectives 
-Cause a DNS lookup   
+Find out the password and log in as `administrator` user     
 
 ## Backgrounds  
 ### Blind SQL injection 
