@@ -49,7 +49,7 @@ From: `2`
 To: `102`  
 Step: `1`  
 ![Payload 1 XFF](img/06-payload-xff.png)  
-Payload 2-test:
+Payload 2-test:  
 Payload type: `Simple list`   
 I copy and paste the list of **candidate usernames**  
 ![Payload for username](img/07-payload-username.png)  
