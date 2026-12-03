@@ -54,16 +54,16 @@ I copy and paste the list of **candidate usernames**
 ![Payload for username](img/07-payload-username.png)  
 After sending the attack, the result showed that the response with `username=oracle` got longer response received than others.   
 Therefore, valid username was `oracle`  
-![Valid username](img/07-username.png)  
+![Valid username](img/08-username.png)  
 **Why was Response received different from Response completed**  
 
 ### 4. Find correct password in the list   
 I clicked `clear §` on `username=§test§` and replaced `test` with `oracle`  
 Similar as finding username, I added § for `password=§123§`, used **Pitchfork attack**, cleared the old list and pasted the list of **candidate passwords** for payload 2   
-![Payload for username](img/08-payload-password.png)  
+![Payload for username](img/09-payload-password.png)  
 After sending attack, the response with `password=moon` got status **302**, while the others got status **200**  
 This indicated that the application responded differently when the correct password was submitted  
-![Correct password](img/09-password.png)
+![Correct password](img/10-password.png)
 Therefore, correct password was `moon`  
 
 ### 4. Log in  
@@ -71,7 +71,7 @@ I returned the lab page and used username and password which were found to log i
 `Username: oracle`  
 `Password: moon`  
 And the lab was solved  
-![Lab solved](img/08-lab-solved.png)
+![Lab solved](img/11-lab-solved.png)
 
 
 
