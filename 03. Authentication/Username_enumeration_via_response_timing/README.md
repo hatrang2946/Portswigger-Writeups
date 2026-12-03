@@ -28,13 +28,13 @@ Firstly, I clicked `My account` to log in
 `Password: 123`  
 Username and Password can be filled with whatever you want  
 After sending 5 requests with wrong credentials, I got the warning: too many requests and I could try again after 30 minutes  
-![Warning](img/03-warning.png)
+![Warning](img/03-warning.png)  
 In Burp Suite, I intercepted the POST request and sent it to Burp Repeater  
 ![Request](img/04-request.png)  
 
 ### 2. Bypass rate limiting  
 In Burp Repeater, I added `X-Forwarded-For: 1` in the headers of the request  
-![X-Forwarded-For header](img/05-xff.png)
+![X-Forwarded-For header](img/05-xff.png)  
 After sending the modified request, the warning no longer existed in the response. This indicated that changing the `X-Forwarded-For` header value allowed me to bypass the application's rate limiting mechanism.   
 
 ### 3. Find correct username in the list  
