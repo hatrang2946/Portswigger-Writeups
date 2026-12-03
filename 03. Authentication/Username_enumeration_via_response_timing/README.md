@@ -34,7 +34,7 @@ In Burp Suite, I intercepted the POST request and sent it to Burp Repeater
 
 ### 2. Bypass rate limiting  
 In Burp Repeater, I added `X-Forward-For: 1` in the headers of the request  
-![X-Forwarded-For header](05-xff.png)
+![X-Forwarded-For header](img/05-xff.png)
 After sending the modified request, the warning no longer existed in the response. This means `X-Forwarded-For` header bypassed rate limiting   
 
 ### 3. Find correct username in the list  
