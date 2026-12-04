@@ -65,4 +65,4 @@ I entered the credentials:
 I successfully logged in as **carlos** user  
 
 And the lab was solved  
-![Lab solved](img/06-lab-solved.png)  
+![Lab solved](img/08-lab-solved.png)  
