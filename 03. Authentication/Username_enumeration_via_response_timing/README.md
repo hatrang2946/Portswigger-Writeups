@@ -14,6 +14,8 @@ Find correct username and password in the provided list
 ### X-Forwarded-For  
 The X-Forwarded-For (XFF) header is an HTTP header used to identify the original IP address of a client connecting through a proxy.  
 In this lab, the application uses this header to identify clients for rate limiting. By changing its value, I could make requests appear to come from different IP addresses and bypass the rate limit.  
+### Rate limiting   
+Rate limiting is a control mechanism that caps how many requests a user or system can make within a defined time window.  
 ### Pitchfork attack   
 Pitchfork attack uses multiple payload sets and pairs payloads from each set by their corresponding positions  
 ### [Candidate usernames](https://portswigger.net/web-security/authentication/auth-lab-usernames)  
