@@ -32,27 +32,29 @@ In Burp Suite, I intercepted the POST request and sent it to Burp Intruder
 ![Request](img/03-request.png)  
 
 ### 2. Find correct username in the list    
+I intend to find correct username by triggering rate limit mechanism 
 In Burp Intruder, I selected the value of username `username=§test§` and the value of password `username=123§§` as the payload positions and clicked **Add §**    
-  
+I chose **Cluster bomb attack** because there were 2 payload positions and ....  
+For the payload configuration:  
+Payload 1-test:  
+Payload type: `Simple list`    
+I copied and pasted the list of **candidate usernames**  
+![Payload for username](img/04-payload-username.png)  
+Payload 2:  
+Payload type: `Null payloads`   
+Generate: `5` payloads  
+![Payload for password](img/05-payload-password.png)  
+If I set `§123§` instead of `123§§`, the response will return status 400. Because when I sent the payload 2 with **Null** value, the password would be `` for `§123§` and `123` for `123§§`    
+
+
 After sending the modified request, the warning no longer existed in the response. This indicated that changing the `X-Forwarded-For` header value allowed me to bypass the application's rate limiting mechanism.   
 
-### 3. Find correct username in the list  
+### 3. Find correct password in the list  
 I sent the request to Burp Intruder   
 I selected the value of **X-Forward-For** header `X-Forwarded-For: §1§` and the value of username `username=§test§` as the payload positions and clicked **Add §**  
 I used the first payload position to change the **X-Forwarded-For** value for each request, while the second payload position was used to test different usernames. This allowed me to avoid triggering the rate limit during the enumeration process.  
 At this time, you should add more index for the value of the password. If the password is longer, the response time with valid username will be noticeably different. Because when the username was valid, it took time to hash the password even if the password was wrong.  
-I chose **Pitchfork attack** because there were 2 payload positions and I need to pair 2 payloads  
-For the payload configuration:  
-Payload 1-1:  
-Payload type: `Numbers`    
-From: `2`  
-To: `102`  
-Step: `1`  
-![Payload 1 XFF](img/06-payload-xff.png)  
-Payload 2-test:  
-Payload type: `Simple list`   
-I copy and paste the list of **candidate usernames**  
-![Payload for username](img/07-payload-username.png)  
+
 After sending the attack, the result showed that the response with `username=oracle` had a longer response time than the others.   
 This happened because the application performed password hashing when the username existed, even though the password was incorrect. This caused a longer response time.  
 Therefore, valid username was `oracle`  
