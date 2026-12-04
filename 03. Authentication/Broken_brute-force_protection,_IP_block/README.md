@@ -12,9 +12,11 @@ Brute-force `Carlos's password` and access his `My account` page
 
 ## Background    
 ### Brute-force  
-
+Brute-force is an attack in which an attacker systematically tries multiple passwords against an account until the correct password is found.  
+In this lab, I used a list of candidate passwords provided by PortSwigger to identify Carlos's password.  
 ### Pitchfork attack   
 Pitchfork attack uses multiple payload sets and pairs payloads from each set by their corresponding positions  
+In this lab, I used two payload positions to alternate between **Carlos**'s account and the valid **Wiener** account. After each failed login attempt against Carlos, I used the valid credentials `wiener:peter` to reset the failed login attempts counter.  
 ### [Candidate passwords](https://portswigger.net/web-security/authentication/auth-lab-passwords)
 A list of potential passwords provided by PortSwigger  
   
@@ -26,22 +28,22 @@ Firstly, I clicked `My account` to log in
 Username and Password can be filled with whatever you want  
 After sending 3 requests with wrong credentials, I got the warning: too many requests and I could try again after 1 minute  
 ![Warning](img/03-warning.png)  
-Then, I tried again by sending 2 requests with wrong credentials and 1 request with the account the lab gave: `wiener:peter`
-I didn't get any warning even though I had entered wrong credentials more than 3 times.  
-This indicated that the server reset the session when the right user log in.   
+Then, I tried sending 2 requests with incorrect credentials, followed by a request using the valid account provided by the lab: `wiener:peter`.  
+After successfully logging in with the valid credentials, the application allowed me to continue making login attempts without triggering the IP block.  
+This indicated that a successful login reset the failed login attempts counter.  
 In Burp Suite, I intercepted the POST request and sent it to Burp Repeater  
 ![Requets](img/04-request.png)  
 
-### 2. Make 2 lists for payloads  
+### 2. Prepare payload lists  
 Firstly, I created a file txt called `passwords.txt` 
 I copied the provided list of potential passwords and pasted into the file `passwords.txt`
 I made a file python to make a list for username payloads and a list for password payloads: `brute_force,IP_block.py`    
 **NOTES:** 2 files `passwords.txt` and `brute_force,IP_block.py` must be in the same directory  
 After running the python file, it would print the lists of payloads for usernames and passwords.  
 
-### 3. Burte-force attack  
+### 3. Perform the brute-force attack  
 I sent the request to Burp Intruder   
-I selected the value of **usernamme** header `username=§test§` and the value of **password** `password=§123§` as the payload positions and clicked **Add §**  
+I selected the value of **username** `username=§test§` and the value of **password** `password=§123§` as the payload positions and clicked **Add §**  
 I chose **Pitchfork attack** because there were 2 payload positions and I need to pair 2 payloads  
 For the payload configuration:  
 Payload 1-test:  
