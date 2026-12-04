@@ -37,8 +37,8 @@ In Burp Suite, I intercepted the POST request and sent it to Burp Repeater
 ### 2. Prepare payload lists  
 Firstly, I created a file txt called `passwords.txt` 
 I copied the provided list of potential passwords and pasted into the file `passwords.txt`
-I made a file python to make a list for username payloads and a list for password payloads: `brute_force,IP_block.py`    
-**NOTES:** 2 files `passwords.txt` and `brute_force,IP_block.py` must be in the same directory  
+I made a file python to make a list for username payloads and a list for password payloads: `brute_force_IP_block.py`    
+**NOTES:** 2 files `passwords.txt` and `brute_force_IP_block.py` must be in the same directory  
 After running the python file, it would print the lists of payloads for usernames and passwords.  
 
 ### 3. Perform the brute-force attack  
