@@ -48,11 +48,11 @@ I chose **Pitchfork attack** because there were 2 payload positions and I need t
 For the payload configuration:  
 Payload 1-test:  
 Payload type: `Simple list`    
-I copy and paste the list of **candidat usernames** after running file python    
+I copied and pasted the list of **candidat usernames** after running file python    
 ![Payload for username](img/05-payload-username.png)  
 Payload 2-123:  
 Payload type: `Simple list`   
-I copy and paste the list of **candidate passwords** after running file python    
+I copied and pasted the list of **candidate passwords** after running file python    
 ![Payload for password](img/06-payload-password.png)  
 After sending the attack, the response with `username=carlos` and `password=moscow` got status **302**, while the others got status **200**  
 This indicated that the application responded differently when the correct password was submitted  
