@@ -18,7 +18,11 @@ In this lab, I used a list of candidate passwords provided by PortSwigger to gen
 The `stay-logged-in` cookie stores the username and the MD5 hash of the user's password, separated by a colon and encoded using Base64.  
 The cookie format is:  
 `Base64(username:MD5(password))`  
-In this lab, I decoded the cookie to identify its structure and discovered that it contained the username and an MD5 hash of the password.
+In this lab, I decoded the cookie to identify its structure and discovered that it contained the username and an MD5 hash of the password.  
+### Why was the cookie vulnerable?  
+The application used Base64 encoding and an MD5 hash of the user's password to generate the `stay-logged-in` cookie.  
+However, Base64 is only an encoding mechanism, not encryption. MD5 is also a fast hashing algorithm, making it easier to test large numbers of password candidates.  
+Since the cookie did not contain a sufficiently unpredictable secret, an attacker could generate valid cookies by guessing passwords and applying the same transformation.  
 ### [Candidate passwords](https://portswigger.net/web-security/authentication/auth-lab-passwords)
 A list of potential passwords provided by PortSwigger  
   
@@ -34,8 +38,8 @@ I copied the value of stay-logged-in cookie: `d2llbmVyOjUxZGMzMGRkYzQ3M2Q0M2E2MD
 ![Stay-logged-in cookie](img/04-stay-logged-in.png)  
 Then, username and a string of characters were retrieved   
 ![String](img/05-string.png)  
-I accessed `CrackStation` webpage, pasted string of characters and chose `Crack Hashes`    
-**NOTES**: Because this lab was created for studying, we can use web online to crack private data. However, we should use offline open-source software like **Hashcat** to put private data   
+I accessed the CrackStation website, pasted the hash, and clicked **Crack Hashes**    
+**NOTES**: Because this lab was created for studying, we can use web online to crack private data. However, we should use offline open-source software like **Hashcat** to submit sensitive data   
 After cracking, the result showed the type of hash and the value of password  
 ![Cracking](img/06-cracking.png)  
 
