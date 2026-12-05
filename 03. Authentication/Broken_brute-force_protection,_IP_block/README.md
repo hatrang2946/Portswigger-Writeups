@@ -48,7 +48,7 @@ I chose **Pitchfork attack** because there were 2 payload positions and I need t
 For the payload configuration:  
 Payload 1-test:  
 Payload type: `Simple list`    
-I copied and pasted the list of **candidat usernames** after running file python    
+I copied and pasted the list of **candidate usernames** after running file python    
 ![Payload for username](img/05-payload-username.png)  
 Payload 2-123:  
 Payload type: `Simple list`   
