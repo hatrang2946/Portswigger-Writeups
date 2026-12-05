@@ -30,7 +30,7 @@ I copied the value of stay-logged-in cookie: `d2llbmVyOjUxZGMzMGRkYzQ3M2Q0M2E2MD
 Then, username and a string of characters were retrieved   
 ![String](img/05-string.png)  
 I accessed `CrackStation` webpage, pasted string of characters and chose `Crack Hashes`    
-NOTES: Because this lab was created for studying, we can use web online to crack private data. However, we should use offline open-source software like **Hashcat** to put private data   
+**NOTES**: Because this lab was created for studying, we can use web online to crack private data. However, we should use offline open-source software like **Hashcat** to put private data   
 After cracking, the result showed the type of hash and the value of passoword  
 ![Cracking](img/06-cracking.png)  
 
