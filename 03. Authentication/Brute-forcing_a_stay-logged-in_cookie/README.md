@@ -1,6 +1,6 @@
 # Write-up: Brute-forcing a stay-logged-in cookie  
 ![Homepage](img/01-homepage.png)  
-Lab-link: https://portswigger.net/web-security/authentication/password-based/lab-broken-bruteforce-protection-ip-block  
+Lab-link: https://portswigger.net/web-security/authentication/other-mechanisms/lab-brute-forcing-a-stay-logged-in-cookie  
 Difficulty: Practitioner  
 Status: Solved  
 
