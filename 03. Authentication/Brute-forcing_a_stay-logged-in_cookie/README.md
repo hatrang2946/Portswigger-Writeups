@@ -53,7 +53,8 @@ Payload processing rules were applied in the following order:
 2. Add Prefix: `carlos:` – Prepend Carlos's username to the generated hash.  
 3. Base64-encode – Encode the resulting `username:hash` string using Base64.  
 This generated payloads in the format:  
-`Base64(carlos:MD5(password))`  
+`Base64(carlos:MD5(password))`
+
 ![Payload](img/07-payload.png)  
 After sending the attack, just 1 response got status **200**, while the others got status **302**  
 The 200 response indicated that the application successfully authenticated the user using the generated `stay-logged-in` cookie and displayed Carlos's account page. The other responses returned 302 because the application redirected unauthenticated requests.  
