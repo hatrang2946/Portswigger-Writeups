@@ -43,9 +43,10 @@ For the payload configuration:
 Payload type: `Simple list`    
 I copied and pasted the list of **candidate password**  
 Payload processing: I added `Hash: MD5`, `Add Prefix: carlos:`, `Base64-encode`. Its sequence was hashing the list of passwords, adding prefix **carlos:** before the hashing string and finally encoding the string with **username:hashing string**  
+![Payload](img/07-payload.png)  
 After sending the attack, just 1 response got status **200**, while the others got status **302**  
 This indicated that the application responded differently when the correct password was submitted  
-![Intruder attack](img/07-attack.png)  
+![Intruder attack](img/08-attack.png)  
 
 I returned to lab page and the lab was solved  
-![Lab solved](img/08-lab-solved.png)  
+![Lab solved](img/09-lab-solved.png)  
